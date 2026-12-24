@@ -33,4 +33,4 @@ crons = ["17 3 * * *"]
 [observability]
 enabled = true
 
-# الأسرار (لا توضع هنا): npx wrangler secret put # ADMIN_SETUP_TOKEN
+# الأسرار (لا توضع هنا): npx wrangler secret put ADMIN_SETUP_TOKEN
