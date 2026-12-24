@@ -1,4 +1,4 @@
-# AURORA Universal Store — Cloudflare Workers config
+# الطيب لتجارة المواد الغذائية — Cloudflare Workers config
 name = "altyeb-food-store"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
@@ -9,14 +9,14 @@ directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
 
-# قاعدة البيانات D1  (أنشئها: npx wrangler d1 create aurora-db ثم ضع database_id هنا)
+# قاعدة بيانات D1 الخاصة بالطيب على حساب أحمد
 [[d1_databases]]
 binding = "DB"
 database_name = "altyeb-food-store-db"
 database_id = "f51d4e69-ceaf-4724-996a-b149ed1cbeb4"
 migrations_dir = "migrations"
 
-# تخزين الصور KV  (أنشئه: npx wrangler kv namespace create MEDIA_KV)
+# مساحة صور KV الخاصة بالطيب على حساب أحمد
 [[kv_namespaces]]
 binding = "MEDIA_KV"
 id = "7fb00ad075c94c9aa6e7968219fa4380"
@@ -33,4 +33,4 @@ crons = ["17 3 * * *"]
 [observability]
 enabled = true
 
-# الأسرار (لا توضع هنا): npx wrangler secret put ADMIN_SETUP_TOKEN
+# الأسرار (لا توضع هنا): npx wrangler secret put # ADMIN_SETUP_TOKEN
