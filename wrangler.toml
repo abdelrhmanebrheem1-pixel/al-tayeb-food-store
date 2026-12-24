@@ -12,14 +12,14 @@ run_worker_first = true
 # قاعدة البيانات D1  (أنشئها: npx wrangler d1 create aurora-db ثم ضع database_id هنا)
 [[d1_databases]]
 binding = "DB"
-database_name = "aurora-db"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_name = "altyeb-food-store-db"
+database_id = "f51d4e69-ceaf-4724-996a-b149ed1cbeb4"
 migrations_dir = "migrations"
 
 # تخزين الصور KV  (أنشئه: npx wrangler kv namespace create MEDIA_KV)
 [[kv_namespaces]]
 binding = "MEDIA_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "7fb00ad075c94c9aa6e7968219fa4380"
 
 [vars]
 MAX_IMAGE_BYTES = "2000000"     # أقصى حجم للصورة بعد الضغط (بايت)
