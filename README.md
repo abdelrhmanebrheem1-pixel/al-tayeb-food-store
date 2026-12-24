@@ -27,7 +27,7 @@
 ```bash
 npm install
 cp .dev.vars.example .dev.vars        # عدّل ADMIN_SETUP_TOKEN
-npx wrangler d1 migrations apply aurora-db --local
+npx wrangler d1 migrations apply altyeb-food-store-db --local
 npm run dev                            # ثم افتح /admin/ لإنشاء حساب المدير
 ```
 > للتطوير المحلي يكفي ترك `database_id` و`id` في `wrangler.toml` كما هما؛ Wrangler يستخدم تخزينًا محليًا.
