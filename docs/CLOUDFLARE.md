@@ -1,32 +1,26 @@
-# تعليمات Cloudflare (خطوة بخطوة)
+# إعداد Cloudflare — الطيب لتجارة المواد الغذائية
 
-المتطلبات: حساب Cloudflare مجاني، Node.js 20+.
+تم تجهيز الموارد التالية بالفعل على حساب Cloudflare باسم أحمد:
+- D1: `altyeb-food-store-db` (المعرّف موجود في `wrangler.toml`).
+- KV: `altyeb-food-store-media` (المعرّف موجود في `wrangler.toml`).
+- تم تطبيق `0001_core_schema.sql` والتحقق من وجود 16 جدولًا أساسيًا، وتسجيل الـ migration في `d1_migrations`.
 
-```bash
-npm install
-npx wrangler login
+## متطلبات النشر
+1. ثبّت Node.js 20 أو أحدث ثم `npm install`.
+2. سجّل الدخول إلى حساب أحمد في Cloudflare: `npx wrangler login`.
+3. أضف سر الإعداد الأول من داخل Cloudflare أو عبر:
+   `npx wrangler secret put ADMIN_SETUP_TOKEN`
+   استخدم قيمة عشوائية طويلة لا تقل عن 16 حرفًا، ولا تضعها في GitHub.
+4. انشر من جذر المشروع:
+   `npx wrangler deploy`
 
-# 1) قاعدة البيانات
-npx wrangler d1 create aurora-db
-#   انسخ database_id الناتج إلى wrangler.toml (قسم d1_databases)
+بعد نجاح النشر افتح `/admin/` لإنشاء حساب المدير الأول، ثم اضبط بيانات المتجر وصوره وأقسامه ومناطق التوصيل وطرق الدفع.
 
-# 2) تخزين الصور
-npx wrangler kv namespace create MEDIA_KV
-#   انسخ id الناتج إلى wrangler.toml (قسم kv_namespaces)
+## تحديثات قاعدة البيانات
+كل Migration جديدة توضع في `migrations/` باسم متتابع، ثم:
+`npx wrangler d1 migrations apply altyeb-food-store-db --remote`
 
-# 3) تطبيق الـ Migrations على قاعدة الإنتاج
-npx wrangler d1 migrations apply aurora-db --remote
-
-# 4) السر الوحيد المطلوب (16 حرفًا على الأقل، عشوائي وطويل)
-npx wrangler secret put ADMIN_SETUP_TOKEN
-
-# 5) النشر
-npx wrangler deploy
-```
-بعد النشر يظهر رابط `*.workers.dev`. افتح `/admin/` وأكمل الإعداد الأول. لربط نطاقك: Workers & Pages → الـ Worker → Settings → Domains & Routes.
-
-## ملاحظات
-- كل **Migration جديدة** تضعها في `migrations/` بأرقام متتابعة ثم أعد تنفيذ الأمر في الخطوة 3.
-- لا تحذف المدير: لإعادة تعيين كلمة المرور نفّذ `npx wrangler d1 execute aurora-db --remote --command "DELETE FROM admin_users"` ثم أعد الإعداد الأول بالسر.
-- المهام المجدولة (Cron يوميًا 03:17 UTC) تنظّف الجلسات المنتهية وسجل Rate Limit.
-- راقب الاستهلاك المجاني: D1 (قراءات/كتابات الصفوف) وKV (1000 كتابة/يوم) وWorkers (100,000 طلب/يوم).
+## ملاحظات أمان
+- لا تحذف قاعدة البيانات أو مساحة KV؛ فهما خاصتان بهذا المتجر.
+- لا تضع `ADMIN_SETUP_TOKEN` في ملفات المشروع أو GitHub.
+- لا تشارك كلمة مرور المدير أو رمز الإعداد في رسائل عامة.
