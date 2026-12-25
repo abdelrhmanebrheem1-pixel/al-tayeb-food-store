@@ -51,8 +51,7 @@ export async function render() {
     holder.append(h('section', { class: 'container section home-section', 'aria-label': s.title },
       sectionHead(s.title, s.id === 'categories' ? '/categories' : HREF[s.id]), body));
   }
-  root.append(h('section', { class: 'container benefits-strip' },
-    h('div', {}, icon('headset'), h('b', {}, 'دعم فني ومتابعة')),
+  root.append(h('section', { class: 'container benefits-strip benefits-three' },
     h('div', {}, icon('shield-check'), h('b', {}, 'أمان وموثوقية')),
     h('div', {}, icon('truck'), h('b', {}, 'توريد سريع')),
     h('div', {}, icon('handshake'), h('b', {}, 'تعامل بكل ثقة'))));
