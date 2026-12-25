@@ -107,13 +107,14 @@ function searchBox() {
 function renderHeader() {
   const s = S(), hd = $('#header'); clear(hd);
   const cc = cartCount();
-  hd.append(h('div', { class: 'container header-row' },
-    h('button', { class: 'icon-btn', 'aria-label': 'القائمة', onclick: openDrawer }, icon('menu')),
-    logoNode(), searchBox(),
-    h('div', { class: 'actions' },
-      s.commerce.favorites && A('/favorites', 'icon-btn desk', { 'aria-label': 'المفضلة' } && icon('heart'), state.favs.length ? h('span', { class: 'dot' }, state.favs.length) : null),
-      A(state.user ? '/account' : '/login', 'icon-btn', icon('user'), h('span', { class: 'sr' }, 'حسابي')),
-      h('a', { class: 'icon-btn', href: '/cart', 'data-link': '', 'aria-label': `السلة (${cc})` }, icon('cart'), cc ? h('span', { class: 'dot' }, cc) : null))));
+  hd.append(
+    h('div', { class: 'container header-row' },
+      h('div', { class: 'header-actions-left' },
+        h('a', { class: 'icon-btn', href: '/cart', 'data-link': '', 'aria-label': `السلة (${cc})` }, icon('cart'), cc ? h('span', { class: 'dot' }, cc) : null),
+        A(state.user ? '/account' : '/login', 'icon-btn', icon('user'), h('span', { class: 'sr' }, 'حسابي'))),
+      logoNode(),
+      h('button', { class: 'icon-btn header-menu', 'aria-label': 'القائمة', onclick: openDrawer }, icon('menu'))),
+    h('div', { class: 'header-search-wrap container' }, searchBox()));
   if (state.categories.length) hd.append(h('nav', { class: 'catnav', 'aria-label': 'الأقسام' }, h('div', { class: 'container' }, state.categories.slice(0, 14).map((c) => h('a', { href: '/c/' + encodeURIComponent(c.slug), 'data-link': '', class: location.pathname === '/c/' + encodeURIComponent(c.slug) ? 'on' : '' }, c.name)))));
 }
 function renderBottomNav() {
