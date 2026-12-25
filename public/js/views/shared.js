@@ -19,8 +19,10 @@ export function productCard(p) {
 }
 export function catCard(c, layout = 'cards') {
   const href = '/c/' + encodeURIComponent(c.slug);
-  if (layout === 'circles') return h('a', { class: 'cat-card', href, 'data-link': '' }, c.image ? h('img', { src: c.image, alt: '', loading: 'lazy' }) : h('span', { class: 'cat-ph', style: { borderRadius: '50%' } }), h('span', { class: 'lbl' }, c.name));
-  return h('a', { class: 'cat-card', href, 'data-link': '' }, c.image ? h('img', { src: c.image, alt: '', loading: 'lazy' }) : h('span', { class: 'cat-ph' }), h('span', {}, c.name, h('small', {}, `${c.product_count} منتج`)));
+  const fallback = { 'natural-herbs':'🌿', 'spices-seasonings':'🌶️', 'grains-legumes':'🌾', 'oils-ghee':'🫒', 'sugar-flour':'🍚', 'pasta-canned':'🥫', 'cleaners':'🧴', 'household-supplies':'🧼' }[c.slug] || '🌿';
+  const photo = c.image ? h('img', { src: c.image, alt: c.name, loading: 'lazy' }) : h('span', { class: 'cat-ph category-fallback', 'aria-hidden': 'true' }, fallback);
+  if (layout === 'circles') return h('a', { class: 'cat-card', href, 'data-link': '' }, photo, h('span', { class: 'lbl' }, c.name));
+  return h('a', { class: 'cat-card', href, 'data-link': '' }, photo, h('span', {}, c.name, h('small', {}, `${c.product_count} منتج`)));
 }
 export const skeletonGrid = (n = 8) => h('div', { class: 'grid' }, Array.from({ length: n }, () => h('div', { class: 'skel card' })));
 export function sectionHead(title, href) { return h('div', { class: 'section-head' }, h('h2', {}, title), href && h('a', { href, 'data-link': '' }, 'عرض الكل', icon('chev'))); }
