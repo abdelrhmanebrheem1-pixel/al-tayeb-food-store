@@ -32,19 +32,31 @@ function hero() {
 const HREF = { featured: '/search?section=featured', deals: '/search?section=deals', best: '/search?section=best', latest: '/search?section=latest', highlight: '/search?section=highlight', suggested: '/search?section=suggested' };
 
 export async function render() {
-  const root = h('div', {});
+  const root = h('div', { class: 'home-page' });
   if (!S().meta.setup_done && !state.preview && !S().brand.name) root.append(h('div', { class: 'container' }, h('div', { class: 'setup-note' }, h('b', {}, 'المتجر قيد الإعداد. '), 'أضف اسم المتجر والمنتجات من لوحة الإدارة /admin ثم أعد تحميل الصفحة.')));
   root.append(hero());
-  const holder = h('div', {}, h('div', { class: 'container section' }, skeletonGrid(4)));
+  root.append(h('div', { class: 'home-quick container' },
+    h('a', { href: '/search?section=deals', 'data-link': '', class: 'quick-tile quick-deals' }, icon('tag'), h('b', {}, 'العروض'), icon('chevron-left')),
+    h('a', { href: '/categories', 'data-link': '', class: 'quick-tile quick-categories' }, icon('grid'), h('b', {}, 'الأقسام'), icon('chevron-left'))));
+  const holder = h('div', { class: 'home-sections' }, h('div', { class: 'container section' }, skeletonGrid(4)));
   root.append(holder);
   const { sections } = await api('/api/home');
   holder.replaceChildren();
-  if (!sections.length) holder.append(h('div', { class: 'container section' }, h('div', { class: 'empty' }, icon('image'), h('h3', {}, 'لا توجد منتجات بعد'), h('p', { class: 'muted' }, 'ستظهر المنتجات هنا بعد إضافتها من لوحة الإدارة.'))));
+  const order = ['deals', 'categories', 'featured', 'best', 'latest', 'highlight', 'suggested'];
+  sections.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   for (const s of sections) {
-    const body = s.id === 'categories' ? h('div', { class: 'cats ' + (s.layout === 'cards' ? '' : s.layout) }, s.items.map((c) => catCard(c, s.layout)))
+    const body = s.id === 'categories'
+      ? h('div', { class: 'cats reference-cats ' + (s.layout === 'cards' ? '' : s.layout) }, s.items.map((c) => catCard(c, s.layout)))
       : h('div', { class: s.layout === 'carousel' ? 'carousel' : 'grid' }, s.items.map(productCard));
-    holder.append(h('section', { class: 'container section', 'aria-label': s.title }, sectionHead(s.title, s.id === 'categories' ? '/categories' : HREF[s.id]), body));
+    holder.append(h('section', { class: 'container section home-section', 'aria-label': s.title },
+      sectionHead(s.title, s.id === 'categories' ? '/categories' : HREF[s.id]), body));
   }
+  root.append(h('section', { class: 'container benefits-strip' },
+    h('div', {}, icon('headset'), h('b', {}, 'دعم فني ومتابعة')),
+    h('div', {}, icon('shield-check'), h('b', {}, 'أمان وموثوقية')),
+    h('div', {}, icon('truck'), h('b', {}, 'توريد سريع')),
+    h('div', {}, icon('handshake'), h('b', {}, 'تعامل بكل ثقة'))));
+  root.append(h('section', { class: 'home-signoff' }, h('span', {}, S().brand.name || 'عطارة الجميل'), h('b', {}, 'دائمًا الأفضل')));
   document.title = S().seo.title || [S().brand.name, S().brand.tagline].filter(Boolean).join(' — ') || document.title;
   return root;
 }
