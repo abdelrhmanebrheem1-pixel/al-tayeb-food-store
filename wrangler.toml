@@ -1,5 +1,5 @@
 # عطارة الجميل — Cloudflare Workers config
-name = "altyeb-food-store"
+name = "al-tayeb-food-store"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
