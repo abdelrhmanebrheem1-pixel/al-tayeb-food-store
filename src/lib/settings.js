@@ -15,9 +15,9 @@ export const DEFAULTS = {
   hero: { slides: [], autoplay: true, interval: 6 },
   home: {
     sections: [
-      { id: 'categories', enabled: true, title: 'تسوّق حسب القسم', layout: 'cards', limit: 12 },
-      { id: 'featured', enabled: true, title: 'مختارات عطارة الجميل', layout: 'carousel', limit: 12 },
       { id: 'deals', enabled: true, title: 'العروض', layout: 'carousel', limit: 12 },
+      { id: 'categories', enabled: true, title: 'الأقسام', layout: 'cards', limit: 12 },
+      { id: 'featured', enabled: true, title: 'مختارات عطارة الجميل', layout: 'carousel', limit: 12 },
       { id: 'best', enabled: true, title: 'الأكثر طلبًا', layout: 'grid', limit: 8 },
       { id: 'latest', enabled: true, title: 'أحدث المنتجات', layout: 'grid', limit: 8 },
       { id: 'highlight', enabled: true, title: 'منتجات مميزة', layout: 'carousel', limit: 12 },
