@@ -7,18 +7,18 @@ export const SECTION_IDS = ['categories', 'featured', 'deals', 'best', 'latest',
 export const COLOR_KEYS = ['ink', 'navy', 'primary', 'primary_bright', 'accent', 'surface', 'white', 'muted'];
 
 export const DEFAULTS = {
-  brand: { name: 'الطيب لتجارة المواد الغذائية', tagline: 'كل احتياجاتك الغذائية في مكان واحد', description: 'الطيب لتجارة المواد الغذائية — جودة واختيار واسع وخدمة سهلة.', logo: null, favicon: null },
+  brand: { name: 'عطارة الجميل', tagline: 'كل اللي تحتاجه من العطارة في مكان واحد', description: 'عطارة الجميل — منتجات مختارة وجودة وخدمة سهلة.', logo: null, favicon: null },
   theme: {
-    colors: { ink: '#14233B', navy: '#102344', primary: '#C5A04A', primary_bright: '#D8B65F', accent: '#D8B65F', surface: '#F4F5F8', white: '#FFFFFF', muted: '#687386' },
+    colors: { ink: '#4B071B', navy: '#790021', primary: '#97002D', primary_bright: '#B80D3D', accent: '#FFC400', surface: '#FFF9F5', white: '#FFFFFF', muted: '#806C70' },
     font_display: 'Readex Pro', font_body: 'IBM Plex Sans Arabic', radius: 14,
   },
   hero: { slides: [], autoplay: true, interval: 6 },
   home: {
     sections: [
       { id: 'categories', enabled: true, title: 'تسوّق حسب القسم', layout: 'cards', limit: 12 },
-      { id: 'featured', enabled: true, title: 'مختارات المتجر', layout: 'carousel', limit: 12 },
-      { id: 'deals', enabled: true, title: 'عروض اليوم', layout: 'carousel', limit: 12 },
-      { id: 'best', enabled: true, title: 'الأكثر مبيعًا', layout: 'grid', limit: 8 },
+      { id: 'featured', enabled: true, title: 'مختارات عطارة الجميل', layout: 'carousel', limit: 12 },
+      { id: 'deals', enabled: true, title: 'العروض', layout: 'carousel', limit: 12 },
+      { id: 'best', enabled: true, title: 'الأكثر طلبًا', layout: 'grid', limit: 8 },
       { id: 'latest', enabled: true, title: 'أحدث المنتجات', layout: 'grid', limit: 8 },
       { id: 'highlight', enabled: true, title: 'منتجات مميزة', layout: 'carousel', limit: 12 },
       { id: 'suggested', enabled: true, title: 'مقترحة لك', layout: 'grid', limit: 8 },
