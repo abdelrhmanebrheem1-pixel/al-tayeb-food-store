@@ -342,3 +342,55 @@ h1,h2,h3,h4{font-family:var(--font-display);line-height:1.3;margin:0;font-weight
   .cat-card img,.cat-ph{width:54px;height:54px}
   .cat-card span{font-size:12px}
 }
+
+/* Reference layout: Attarat Al Jameel */
+.header{background:#790021;border:0;color:#fff}
+.header-row{height:82px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.header-actions-left{display:flex;align-items:center;gap:8px;grid-column:1;grid-row:1}
+.header-row>.brand{grid-column:2;grid-row:1;justify-content:center;font-size:clamp(22px,3vw,34px)}
+.header-menu{grid-column:3;grid-row:1;justify-self:end}
+.header .brand span{color:#ffd02a;max-width:none}
+.header .icon-btn{color:#fff}
+.header-search-wrap{padding-bottom:14px}
+.header-search-wrap .search{max-width:none;width:100%}
+.header-search-wrap .search input{height:54px;border-radius:999px;background:#fff;padding-inline:54px 22px;font-size:17px}
+.header-search-wrap .search .icon{inset-inline-start:18px;top:16px;color:#111;width:24px;height:24px}
+.header .catnav{display:none}
+.hero{max-width:none;padding:0}
+.hero-box{border-radius:0;min-height:clamp(260px,44vw,470px)}
+.home-quick{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:18px;padding-bottom:2px}
+.quick-tile{min-height:104px;border-radius:24px;display:flex;align-items:center;justify-content:space-around;gap:10px;padding:12px 18px;box-shadow:0 4px 0 rgba(75,7,27,.12);font:700 clamp(19px,3vw,30px) var(--font-display)}
+.quick-tile>.icon{width:38px;height:38px}
+.quick-deals{background:linear-gradient(120deg,#8e0028,#b40036);color:#fff}
+.quick-categories{background:linear-gradient(120deg,#ffd43b,#ffb400);color:#790021}
+.home-section{padding-top:18px}
+.reference-cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.reference-cats .cat-card{min-height:190px;aspect-ratio:1/1;border:1.5px solid #e4ad20;border-radius:22px;padding:8px;justify-content:space-between;gap:4px;background:#fff;box-shadow:0 3px 8px rgba(80,30,10,.12)}
+.reference-cats .cat-card img,.reference-cats .cat-ph{width:100%;height:calc(100% - 40px);max-height:142px;object-fit:contain;border-radius:14px}
+.reference-cats .cat-card span{display:block;width:100%;padding:7px 4px;border-radius:999px;background:#8e0028;color:#fff;font-size:clamp(12px,1.4vw,17px);white-space:normal}
+.benefits-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;margin-bottom:20px;padding:16px 8px;border-radius:24px;background:linear-gradient(110deg,#790021,#a50032);color:#fff}
+.benefits-strip>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:6px;border-inline-start:1px solid rgba(255,255,255,.5);font-size:14px}
+.benefits-strip>div:first-child{border:0}
+.benefits-strip .icon{width:36px;height:36px;color:#fff}
+.home-signoff{margin:0 auto 24px;padding:24px 16px;text-align:center;background:linear-gradient(100deg,#790021,#a40032);color:#fff;border-block:5px solid #f3bd20;font:700 clamp(22px,4vw,38px) var(--font-display)}
+.home-signoff b{color:#ffd12e;margin-inline-start:10px}
+@media(max-width:720px){
+ .header-row{height:72px;grid-template-columns:1fr auto 1fr;gap:4px}
+ .header .brand img{height:38px}
+ .header .brand span{font-size:22px;max-width:175px}
+ .header-actions-left{gap:0}
+ .header-search-wrap{padding-bottom:12px}
+ .header-search-wrap .search input{height:48px;font-size:15px}
+ .hero-box{min-height:clamp(220px,62vw,360px)}
+ .home-quick{gap:9px;padding-top:12px}
+ .quick-tile{min-height:76px;border-radius:18px;padding:8px;font-size:20px}
+ .quick-tile>.icon{width:28px;height:28px}
+ .reference-cats{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+ .reference-cats .cat-card{min-height:116px;border-radius:16px;padding:5px}
+ .reference-cats .cat-card img,.reference-cats .cat-ph{height:72px;max-height:72px}
+ .reference-cats .cat-card span{font-size:11px;line-height:1.3;padding:6px 2px}
+ .benefits-strip{margin-top:18px;padding:9px 3px;border-radius:18px}
+ .benefits-strip>div{font-size:10px;padding:4px}
+ .benefits-strip .icon{width:27px;height:27px}
+ .home-signoff{font-size:22px;padding:18px 8px}
+}
