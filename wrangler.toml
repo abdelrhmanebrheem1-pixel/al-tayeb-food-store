@@ -1,4 +1,4 @@
-# الطيب لتجارة المواد الغذائية — Cloudflare Workers config
+# عطارة الجميل — Cloudflare Workers config
 name = "altyeb-food-store"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
@@ -9,14 +9,14 @@ directory = "./public"
 binding = "ASSETS"
 run_worker_first = true
 
-# قاعدة بيانات D1 الخاصة بالطيب على حساب أحمد
+# قاعدة بيانات D1 الخاصة بعطارة الجميل على حساب أحمد
 [[d1_databases]]
 binding = "DB"
 database_name = "altyeb-food-store-db"
 database_id = "f51d4e69-ceaf-4724-996a-b149ed1cbeb4"
 migrations_dir = "migrations"
 
-# مساحة صور KV الخاصة بالطيب على حساب أحمد
+# مساحة صور KV الخاصة بعطارة الجميل على حساب أحمد
 [[kv_namespaces]]
 binding = "MEDIA_KV"
 id = "7fb00ad075c94c9aa6e7968219fa4380"
